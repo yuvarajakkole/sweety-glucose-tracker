@@ -3,6 +3,7 @@ const cors = require('cors');
 const config = require('./config');
 
 const authRoutes = require('./routes/auth');
+const readingsRoutes = require('./routes/readings');
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/readings', readingsRoutes);
 
 app.use('/api', (req, res) => {
   res.status(404).json({ message: 'Not found.' });
