@@ -1,0 +1,58 @@
+
+> sweety-server@1.0.0 test
+> jest --runInBand --forceExit --verbose --detectOpenHandles
+
+PASS tests/readings.test.js
+  readings
+    ✓ adds a reading and lists it back (75 ms)
+    ✓ refuses a second reading in the same slot on the same day (23 ms)
+    ✓ allows four readings a day and refuses the fifth (42 ms)
+    ✓ refuses a future date and a value out of range (19 ms)
+    ✓ keeps one user out of another user's readings (30 ms)
+    ✓ edits and deletes a reading (24 ms)
+    ✓ moves a reading into an occupied slot only when that slot is free (24 ms)
+    ✓ paginates the reading list (31 ms)
+
+PASS tests/reports.test.js
+  report date ranges
+    ✓ uses the selected day for the daily report (5 ms)
+    ✓ runs month to date from the 1st (4 ms)
+    ✓ uses the whole previous month for the monthly report (3 ms)
+    ✓ rolls the monthly range back over a year boundary (3 ms)
+  reports over stored readings
+    ✓ summarises the selected day and lists its readings with slots (27 ms)
+    ✓ rounds the average to one decimal place (24 ms)
+    ✓ returns an empty summary when there are no readings (12 ms)
+    ✓ covers month to date but not older readings (20 ms)
+    ✓ reports the whole previous month only (23 ms)
+    ✓ rejects an unknown report type and a malformed date (14 ms)
+
+PASS tests/auth.test.js
+  sign up and log in
+    ✓ registers a user and returns a token (12 ms)
+    ✓ stores the password as a bcrypt hash, never as plain text (9 ms)
+    ✓ rejects a duplicate email (12 ms)
+    ✓ rejects a short password and a bad email (6 ms)
+    ✓ logs in with the right password and refuses the wrong one (16 ms)
+    ✓ returns the current user for a valid token (11 ms)
+    ✓ refuses readings without a token (6 ms)
+
+PASS tests/validation.test.js
+  reading validation
+    ✓ asks for a value when none is given (1 ms)
+    ✓ rejects values outside 40 to 600 mg/dl
+    ✓ rejects values that are not whole numbers (1 ms)
+    ✓ accepts the boundary values and numeric strings
+    ✓ rejects a date in the future
+    ✓ rejects an unknown slot and a malformed date
+  rules that need the readings already stored for the day
+    ✓ allows only one reading per slot per day, with a readable slot name (1 ms)
+    ✓ uses "a" for slots that do not start with a vowel
+    ✓ stops at four readings a day
+    ✓ allows a free slot when the day is not full
+
+Test Suites: 4 passed, 4 total
+Tests:       35 passed, 35 total
+Snapshots:   0 total
+Time:        1.126 s
+Ran all test suites.

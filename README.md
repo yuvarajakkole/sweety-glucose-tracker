@@ -19,6 +19,53 @@ server/                 Express API
 client/                 React app
 ```
 
+## Demo and verification
+
+On 18 December 2026, **35 of 35 server tests passed** across four suites and the
+Vite production build succeeded. [View the full Jest output](docs/tests.txt).
+
+### From readings to a daily report
+
+The screenshots show the local demo account with synthetic readings. After
+[logging in](docs/login.png), you can add a reading or edit an existing entry.
+
+![Dashboard with the reading form and four entries for 18 December](docs/dashboard.png)
+
+For 18 December, the dashboard shows **100** fasting, **184** after breakfast,
+**155** after lunch and **180** after dinner, all in mg/dl. The daily report
+and `GET /api/reports/daily?date=2026-12-18` agreed on all four results.
+
+| Readings | Lowest | Highest | Average |
+| ---: | ---: | ---: | ---: |
+| 4 | 100 mg/dl | 184 mg/dl | 154.8 mg/dl |
+
+You can check the rounding by hand. The four values total 619, so the mean is
+619 ÷ 4 = 154.75 mg/dl, displayed as **154.8 mg/dl**.
+
+<img src="docs/daily.png" width="800" alt="Daily report showing the four readings and their summary">
+
+To repeat this check with a fresh seed, select a populated date under **Reports**
+and choose **Daily**. Compare the summary with that day's rows. The seed dates
+and values can differ from this example.
+
+### What the tests checked
+
+| Suite | Passed | Examples |
+| --- | ---: | --- |
+| [Authentication](server/tests/auth.test.js) | 7/7 | Password hashing, invalid credentials, requests without a token |
+| [Readings](server/tests/readings.test.js) | 8/8 | Editing, deletion, pagination, blocking access to another user's readings |
+| [Reports](server/tests/reports.test.js) | 10/10 | Average rounding, empty reports, month boundaries across years |
+| [Validation](server/tests/validation.test.js) | 10/10 | Values at 40 and 600 mg/dl, duplicate slots, four readings per day |
+
+After setup, confirm that `TEST_DATABASE_URL` points to a separate test database.
+The suite clears its tables between tests. Run these commands from the project root
+to see individual results and rebuild the client.
+
+```bash
+npm test --workspace server -- --verbose --detectOpenHandles
+npm run build
+```
+
 ## Requirements
 
 - Node.js 18 or newer (built and tested on Node 22)
